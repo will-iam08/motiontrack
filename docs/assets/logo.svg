@@ -1,96 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <!-- Anodized obsidian titanium body -->
-    <linearGradient id="bodyGrad" x1="256" y1="22" x2="256" y2="490" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1e1c19"/>
-      <stop offset="52%" stop-color="#12110f"/>
-      <stop offset="100%" stop-color="#090908"/>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#111827"/>
+      <stop offset=".54" stop-color="#090e17"/>
+      <stop offset="1" stop-color="#05070c"/>
     </linearGradient>
-
-    <!-- Subtle warm studio top specular -->
-    <radialGradient id="topSpec" cx="256" cy="40" r="280" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#e7c68c" stop-opacity="0.18"/>
-      <stop offset="55%" stop-color="#d4a359" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#d4a359" stop-opacity="0"/>
+    <radialGradient id="specular" cx=".46" cy="0" r=".79">
+      <stop stop-color="#7dd3fc" stop-opacity=".22"/>
+      <stop offset=".56" stop-color="#2dd4bf" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Machined outer bevel border -->
-    <linearGradient id="rimGrad" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ebd09e" stop-opacity="0.64"/>
-      <stop offset="38%" stop-color="#b88c4a" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#f3efe8" stop-opacity="0.14"/>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#e0f2fe" stop-opacity=".8"/>
+      <stop offset=".46" stop-color="#94a3b8" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#cbd5e1" stop-opacity=".4"/>
     </linearGradient>
-
-    <!-- Crisp architectural left pillar + descending stroke (warm bone ivory) -->
-    <linearGradient id="ivoryMetal" x1="120" y1="146" x2="262" y2="366" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#faf8f3"/>
-      <stop offset="100%" stop-color="#dbd4c7"/>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
     </linearGradient>
-
-    <!-- Crisp architectural rising kinetic stroke + right pillar (champagne brass) -->
-    <linearGradient id="brassMetal" x1="256" y1="316" x2="394" y2="146" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#c38d40"/>
-      <stop offset="55%" stop-color="#e5c388"/>
-      <stop offset="100%" stop-color="#f4dfba"/>
+    <linearGradient id="kinetic" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0d9488"/>
+      <stop offset=".55" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
     </linearGradient>
-
-    <filter id="cleanShadow" x="-12%" y="-12%" width="124%" height="128%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.52"/>
-    </filter>
-
-    <clipPath id="squircle">
-      <rect x="24" y="24" width="464" height="464" rx="108"/>
-    </clipPath>
   </defs>
-
-  <g clip-path="url(#squircle)">
-    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bodyGrad)"/>
-    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#topSpec)"/>
-
-    <!-- Subtle Diamond-Ends octagonal enclosure hairline -->
-    <polygon
-      points="178,76 334,76 436,178 436,334 334,436 178,436 76,334 76,178"
-      stroke="#e7c68c" stroke-opacity="0.14" stroke-width="2" fill="none"
-    />
-
-    <!-- Precision hairline calibration ticks (0°, 45°, 90° forearm reference) -->
-    <line x1="256" y1="62" x2="256" y2="82" stroke="#e7c68c" stroke-opacity="0.34" stroke-width="2"/>
-    <line x1="256" y1="430" x2="256" y2="450" stroke="#f3efe8" stroke-opacity="0.16" stroke-width="2"/>
-    <line x1="62" y1="256" x2="82" y2="256" stroke="#f3efe8" stroke-opacity="0.16" stroke-width="2"/>
-    <line x1="430" y1="256" x2="450" y2="256" stroke="#f3efe8" stroke-opacity="0.16" stroke-width="2"/>
-
-    <!-- Sculpted Architectural M Monogram — two clean interlocking precision planes (zero overlap seam!) -->
-    <g filter="url(#cleanShadow)">
-      <!-- Left half of M (bone ivory): vertical pillar + crisp 45° diagonal into center apex -->
-      <polygon
-        points="126,364 126,154 166,154 256,266 256,318 164,205 164,364"
-        fill="url(#ivoryMetal)"
-      />
-
-      <!-- Right half of M (champagne brass): kinetic ascending vector from center apex + right vertical pillar -->
-      <polygon
-        points="256,266 346,154 386,154 386,364 348,364 348,205 256,318"
-        fill="url(#brassMetal)"
-      />
-
-      <!-- Subtle hairline architectural ridge down the center fold -->
-      <line x1="256" y1="266" x2="256" y2="318" stroke="#0e0d0c" stroke-opacity="0.28" stroke-width="1.5"/>
-    </g>
-
-    <!-- Crisp pine-sage Diamond-Ends calibration mark suspended in the upper valley (zero blurry glow) -->
-    <polygon
-      points="256,144 274,162 256,180 238,162"
-      fill="#6fa896"
-    />
-    <polygon
-      points="256,152 266,162 256,172 246,162"
-      fill="#b9e2d4"
-    />
-
-    <!-- Subtle kinetic datum tick beneath the valley -->
-    <rect x="234" y="354" width="44" height="4" rx="2" fill="#d4a359" fill-opacity="0.45"/>
-  </g>
-
-  <!-- Crisp machined outer chamfer border -->
-  <rect x="25.5" y="25.5" width="461" height="461" rx="106.5" stroke="url(#rimGrad)" stroke-width="3" fill="none"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#body)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#specular)"/>
+  <rect x="26" y="26" width="460" height="460" rx="106" stroke="url(#rim)" stroke-width="4"/>
+  <rect x="35" y="35" width="442" height="442" rx="97" stroke="#94a3b8" stroke-opacity=".13" stroke-width="2"/>
+  <path d="M121 365V153h44l91 112v55L163 207v158z" fill="url(#ceramic)"/>
+  <path d="m256 265 91-112h44v212h-42V207l-93 113z" fill="url(#kinetic)"/>
+  <path d="m256 140 20 20-20 20-20-20z" fill="#38bdf8"/>
+  <path d="m256 150 10 10-10 10-10-10z" fill="#e0f2fe"/>
+  <path d="M235 356h42" stroke="#2dd4bf" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
 </svg>

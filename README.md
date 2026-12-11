@@ -9,22 +9,22 @@
 <sub>University of Waterloo · ECE 198 · Group 65 · Built for the CCCARE exercise-tracking brief</sub>
 
 <p>
-  <img src="https://img.shields.io/badge/ECE_198-Group_65-1f5244?style=flat&labelColor=1b1a18" alt="ECE 198 Group 65" />
-  <img src="https://img.shields.io/badge/Hardware-ESP32_%C2%B7_MPU6050_%C2%B7_OLED-8a6420?style=flat&labelColor=1b1a18" alt="ESP32 MPU6050 OLED" />
-  <img src="https://img.shields.io/badge/Mobile-iOS_%C2%B7_SwiftUI_%C2%B7_BLE-2f5d50?style=flat&labelColor=1b1a18" alt="iOS SwiftUI BLE" />
-  <img src="https://img.shields.io/badge/Web-React_19_%C2%B7_Express_5_%C2%B7_SQLite-1f5244?style=flat&labelColor=1b1a18" alt="React 19 Express 5 SQLite" />
+  <img src="https://img.shields.io/badge/ECE_198-Group_65-0b6669?style=flat&labelColor=0f172a" alt="ECE 198 Group 65" />
+  <img src="https://img.shields.io/badge/Hardware-ESP32_%C2%B7_MPU6050_%C2%B7_OLED-0369a1?style=flat&labelColor=0f172a" alt="ESP32 MPU6050 OLED" />
+  <img src="https://img.shields.io/badge/Mobile-iOS_%C2%B7_SwiftUI_%C2%B7_BLE-0b6669?style=flat&labelColor=0f172a" alt="iOS SwiftUI BLE" />
+  <img src="https://img.shields.io/badge/Web-React_19_%C2%B7_Express_5_%C2%B7_SQLite-0369a1?style=flat&labelColor=0f172a" alt="React 19 Express 5 SQLite" />
 </p>
 
 [Problem](#problem-we-are-solving) · [Demo](#web-demo) · [Hardware](#hardware--rep-detection) · [Architecture](#system-architecture) · [Results](#wearable--software-test-results) · [Portals](#web-portals) · [Quick Start](#quick-start)
 
 <p>
   <a href="./docs/assets/motion-track-demo.mp4?raw=true">
-    <img src="./docs/assets/motion-track-demo-poster.png" alt="MotionTrack 24-second product film — 3D forearm wearable teardown, live rep simulator, Patient/Doctor/Admin portals, and SQLite sync" width="820" />
+    <img src="./docs/assets/motion-track-demo-poster.png" alt="MotionTrack product film showing the 3D wearable teardown, rep simulator, live Patient HUD, and a Doctor care plan saved to SQLite" width="820" />
   </a>
 </p>
 
 <sup><em>Click the preview above to watch the 24-second product film (3D hardware teardown, live portals &amp; SQLite sync).</em></sup><br />
-<sub><a href="./docs/assets/motion-track-demo.mp4?raw=true">Download film (MP4, 4.6 MB)</a> · <a href="./docs/assets/screenshots/interactive-showcase.png">Interactive simulator screenshot</a></sub>
+<sub><a href="./docs/assets/motion-track-demo.mp4?raw=true">Download film (MP4, 4.0 MB)</a> · <a href="./docs/assets/screenshots/interactive-showcase.png">Interactive simulator screenshot</a></sub>
 
 </div>
 
@@ -43,7 +43,7 @@ MotionTrack measures reps for biceps curls, shoulder presses, and back rows. The
 
 ## Web Demo
 
-The [24-second product film](./docs/assets/motion-track-demo.mp4?raw=true) walks through the 3D forearm wearable architecture, the live wrist-sensor rep simulator, the Patient, Doctor, and Admin portals, and verified SQLite writes (`POST /api/app/sets` and `PUT /api/participants/:id/plan`) using simulated sessions and sample accounts.
+The [24-second product film](./docs/assets/motion-track-demo.mp4?raw=true) shows the 3D wearable teardown, the wrist-sensor rep simulator, a live Patient workout (`PUT /api/app/live`), and a Doctor care-plan save (`PUT /api/participants/:id/plan`) verified in SQLite. It uses simulated sessions and sample accounts.
 
 <div align="center">
   <img src="./docs/assets/screenshots/interactive-showcase.png" alt="MotionTrack interactive wrist-sensor rep simulator showing Bicep curl threshold detection and live OLED readout" width="820" />
@@ -165,9 +165,9 @@ Each curl benchmark also ran 1,400 rejection trials (partial lifts, tremor, stra
 
 ## Web Portals
 
-Every portal pairs high-contrast `18px` clinical legibility (`>= 48px` hit targets, WCAG AA+ contrast, full keyboard navigation, and `prefers-reduced-motion` support) with a quiet warm-bone editorial interface.
+Every portal pairs high-contrast `18px` clinical legibility (`>= 48px` hit targets, WCAG AA+ contrast, full keyboard navigation, and `prefers-reduced-motion` support) with a clean ceramic-white clinical interface and an anodized titanium hardware simulator.
 
-| Patient — Live Workout (`/`) | Patient — 30-Day Progress (`/`) |
+| Patient — Live Workout (`/`) | Patient — Progress (`/`) |
 | :---: | :---: |
 | <img src="./docs/assets/screenshots/patient-live.png" alt="Patient Overview showing the live Arm Curl rep counter HUD and heart-rate checkpoints" width="400" /> | <img src="./docs/assets/screenshots/patient-progress.png" alt="Patient Progress showing multi-day completed exercise bars and summary totals" width="400" /> |
 | **Doctor — Triage Console (`/doctor`)** | **Admin — Clinic Overview (`/admin`)** |

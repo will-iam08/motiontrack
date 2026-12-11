@@ -196,7 +196,7 @@ export function PatientDetail({
             autoFocusHeading={false}
           />
         </div>
-        {showMessages && <PatientMessagesPanel key={patient.id} patient={patient} />}
+        {showMessages && <PatientMessagesPanel key={`messages-${patient.id}`} patient={patient} />}
         <div className="detail-section">
           <SessionHistory
             key={patient.id}
