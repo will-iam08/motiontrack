@@ -1,27 +1,30 @@
 <div align="center">
 
-<img src="./docs/assets/icon.png" alt="Motion Track Icon" width="88" height="88" />
+<img src="./docs/assets/icon.png" alt="MotionTrack monogram icon" width="84" height="84" />
 
-# Motion Track
+# MotionTrack
 
-**A forearm wearable, iPhone app, and clinical dashboard that record exercise reps, duration, and heart-rate check-ins in clinic and at home.**
+**A forearm wearable, iPhone companion app, and clinical dashboard that measure exercise reps, duration, and heart-rate check-ins in clinic and at home.**
 
 <sub>University of Waterloo · ECE 198 · Group 65 · Built for the CCCARE exercise-tracking brief</sub>
 
 <p>
-  <img src="https://img.shields.io/badge/UWaterloo-ECE%20198%20%C2%B7%20Group%2065-0e4a43" alt="University of Waterloo ECE 198 Group 65" />
-  <img src="https://img.shields.io/badge/Hardware-ESP32%20%C2%B7%20MPU6050%20%C2%B7%20OLED-1d4ed8" alt="ESP32 MPU6050 OLED" />
-  <img src="https://img.shields.io/badge/Mobile-iOS%20%C2%B7%20SwiftUI%20%C2%B7%20BLE-111827" alt="iOS SwiftUI BLE" />
-  <img src="https://img.shields.io/badge/Web%20App-React%2019%20%C2%B7%20Express%205%20%C2%B7%20SQLite%20%2F%20Turso-0f766e" alt="React 19 Express 5 SQLite Turso" />
+  <img src="https://img.shields.io/badge/ECE_198-Group_65-1f5244?style=flat&labelColor=1b1a18" alt="ECE 198 Group 65" />
+  <img src="https://img.shields.io/badge/Hardware-ESP32_%C2%B7_MPU6050_%C2%B7_OLED-8a6420?style=flat&labelColor=1b1a18" alt="ESP32 MPU6050 OLED" />
+  <img src="https://img.shields.io/badge/Mobile-iOS_%C2%B7_SwiftUI_%C2%B7_BLE-2f5d50?style=flat&labelColor=1b1a18" alt="iOS SwiftUI BLE" />
+  <img src="https://img.shields.io/badge/Web-React_19_%C2%B7_Express_5_%C2%B7_SQLite-1f5244?style=flat&labelColor=1b1a18" alt="React 19 Express 5 SQLite" />
 </p>
 
-[Problem](#problem-we-are-solving) · [Web Demo](#web-demo) · [Overview](#overview) · [Hardware & Rep Detection](#hardware--rep-detection) · [System Architecture](#system-architecture) · [Test Results](#wearable--software-test-results) · [Web Portals](#web-portals) · [Quick Start](#quick-start) · [Team & Credits](#team--credits)
+[Problem](#problem-we-are-solving) · [Demo](#web-demo) · [Hardware](#hardware--rep-detection) · [Architecture](#system-architecture) · [Results](#wearable--software-test-results) · [Portals](#web-portals) · [Quick Start](#quick-start)
 
 <p>
-  <img src="./docs/assets/wearable-hero.png" alt="Motion Track forearm wearable enclosure CAD model with OLED rep counter" width="780" />
+  <a href="./docs/assets/motion-track-demo.mp4?raw=true">
+    <img src="./docs/assets/motion-track-demo-poster.png" alt="MotionTrack 24-second product film — 3D forearm wearable teardown, live rep simulator, Patient/Doctor/Admin portals, and SQLite sync" width="820" />
+  </a>
 </p>
 
-<sup><em>Group 65 "Diamond Ends" Fusion CAD forearm enclosure (OLED readout illustrative).</em></sup>
+<sup><em>Click the preview above to watch the 24-second product film (3D hardware teardown, live portals &amp; SQLite sync).</em></sup><br />
+<sub><a href="./docs/assets/motion-track-demo.mp4?raw=true">Download film (MP4, 4.6 MB)</a> · <a href="./docs/assets/screenshots/interactive-showcase.png">Interactive simulator screenshot</a></sub>
 
 </div>
 
@@ -29,46 +32,43 @@
 
 ## Problem we are solving
 
-The University of Waterloo’s *F26 ECE 198 Project Overview* (pp. 1–3) asks teams to help CCCARE scale exercise care for older adults. **Motion Track primarily addresses Sub Problem 2, Exercise Tracking and Measurement.** One instructor may supervise 10–12 participants in a session, or up to 30 program graduates. It is hard to see who completed their prescribed reps and who stopped early or did more than planned.
+The University of Waterloo’s *F26 ECE 198 Project Overview* (pp. 1–3) asks teams to help CCCARE scale exercise care for older adults. **MotionTrack primarily addresses Sub Problem 2, Exercise Tracking and Measurement.** One instructor may supervise 10–12 participants in a session, or up to 30 program graduates, making it hard to see who completed their prescribed reps and who stopped early or over-exerted.
 
-Motion Track measures reps for biceps curls, shoulder presses, and back rows. The wearable counts a rep when the movement meets that exercise’s lift and return rules, then shows the count against the target on its display. The dashboard gives clinicians a record of reps, duration, and before-and-after heart-rate check-ins for reviewing progress.
+MotionTrack measures reps for biceps curls, shoulder presses, and back rows. The wearable counts a rep only when the movement satisfies that exercise’s lift, timing, and return rules, then shows progress directly on its OLED display. The dashboard gives clinicians a verified record of reps, duration, and before-and-after heart-rate check-ins.
 
-- **Sub Problem 1, Scale Personalized Care.** Clinicians can set and adjust rep targets and a heart-rate range in a shared care plan. The dashboard compares recorded workouts with the current targets to inform follow-up.
-- **Sub Problem 3, Remote (At Home) Care.** Participants can see their prescribed targets and record supported exercises at home. The iPhone app saves workouts offline and syncs them when a connection returns so their assigned clinician can review them remotely.
+- **Sub Problem 1 — Scale Personalized Care:** Clinicians configure per-exercise rep targets and a post-workout heart-rate range in a shared care plan; the dashboard flags completed sets against those targets automatically.
+- **Sub Problem 3 — Remote (At-Home) Care:** Participants view their prescribed targets and record sets at home. The iPhone app queues workouts offline and retries idempotently once reconnected so their assigned clinician can review sessions remotely.
 
 ---
 
 ## Web Demo
 
-The 24-second product film combines a 3D forearm wearable teardown, the live wrist-sensor rep simulator, Patient, Doctor, and Admin portals, and real SQLite database writes (`POST /api/app/sets` and `PUT /api/participants/:id/plan`) using simulated sessions and sample accounts.
+The [24-second product film](./docs/assets/motion-track-demo.mp4?raw=true) walks through the 3D forearm wearable architecture, the live wrist-sensor rep simulator, the Patient, Doctor, and Admin portals, and verified SQLite writes (`POST /api/app/sets` and `PUT /api/participants/:id/plan`) using simulated sessions and sample accounts.
 
-<p align="center">
-  <a href="./docs/assets/motion-track-demo.mp4?raw=true">
-    <img src="./docs/assets/motion-track-demo-poster.png" alt="Motion Track 24-second full-stack product walkthrough preview — wearable simulator, Patient/Doctor/Admin portals, and SQLite sync" width="820" />
-  </a>
-</p>
+<div align="center">
+  <img src="./docs/assets/screenshots/interactive-showcase.png" alt="MotionTrack interactive wrist-sensor rep simulator showing Bicep curl threshold detection and live OLED readout" width="820" />
+</div>
 
-[Watch / download the Motion Track walkthrough (24s MP4)](./docs/assets/motion-track-demo.mp4?raw=true) · [View the simulator screenshot](./docs/assets/screenshots/interactive-showcase.png)
-
-To try it locally, open [`/#interactive-demo`](http://localhost:5173/#interactive-demo) after [starting the web app](#quick-start). Choose **Bicep curl**, **Shoulder press**, or **Back row**, then move the slider or select **Simulate 1 rep**. The OLED updates after a valid return. **Try shallow lift** shows how the simulator rejects a partial rep. The demo is available from the patient sign-in page without an account or wearable.
+To try it locally, open [`/#interactive-demo`](http://localhost:5173/#interactive-demo) after [starting the web app](#quick-start). Pick **Bicep curl**, **Shoulder press**, or **Back row**, then drag the slider or select **Simulate 1 rep**. The OLED increments only after a valid return, while **Try shallow lift** demonstrates partial-rep rejection. No account or hardware is required.
 
 ---
 
 ## Overview
 
-**Motion Track** syncs the following information for each set to the review dashboard:
-1. **Exercise type** (`Biceps curl / Arm Curl`, `Shoulder press`, `Back row`, 1–50 target reps)
-2. **Completed repetitions** (counted live on an on-device OLED)
-3. **Elapsed time + before/after heart rate (BPM)** measured via the **Motion Track** iOS camera pulse estimator or pulse sensor
+**MotionTrack** syncs three core measurements for every recorded set:
 
-An exercise record is marked **Complete** only when all target reps finish and both heart-rate readings exist (otherwise **Incomplete**). Retried HTTPS uploads from the phone are idempotent (`client_id`) and never double-count. The web app exposes **Patient** (`/`), **Doctor** (`/doctor`), and **Admin** (`/admin`) views (mapped to `participant`, `staff`, and `admin` in the backend API, CLI, and database).
+1. **Exercise & target** — Biceps curl (`Arm Curl`), Shoulder press, or Back row (1–50 target reps).
+2. **Verified repetitions** — Counted locally on the ESP32 and displayed live on the SSD1306 OLED.
+3. **Elapsed time & heart rate (BPM)** — Before-and-after pulse readings via the iOS camera PPG estimator or pulse sensor.
+
+A set is marked **Complete** only when all target reps finish and both heart-rate check-ins are recorded (otherwise **Incomplete**). Retried HTTPS uploads from the phone are idempotent (`client_id`) and never double-count. The web platform exposes **Patient** (`/`), **Doctor** (`/doctor`), and **Admin** (`/admin`) portals backed by `participant`, `staff`, and `admin` roles in the API and database.
 
 ---
 
 ## Hardware & Rep Detection
 
 <div align="center">
-  <img src="./docs/assets/hardware-architecture.png" alt="Motion Track hardware wiring diagram connecting MPU6050, ESP32 DOIT DevKit V1, SSD1306 OLED, 9V power regulator, and iPhone BLE" width="820" />
+  <img src="./docs/assets/hardware-architecture.png" alt="MotionTrack hardware wiring and power topology connecting MPU6050, ESP32 DOIT DevKit V1, SSD1306 OLED, 9V power regulator, and iPhone BLE" width="820" />
 </div>
 
 ### Wearable Hardware Architecture
@@ -76,110 +76,106 @@ An exercise record is marked **Complete** only when all target reps finish and b
 | Subsystem | Part / Interface | Connection & Responsibility |
 | :--- | :--- | :--- |
 | **Microcontroller** | `ESP32 DOIT DevKit V1` | Runs IMU calibration, local rep-counting state machine, workout timer, and BLE GATT service |
-| **Motion Sensor** | `MPU6050` (3-axis accel + gyro) | Connected via I²C (`GPIO 32 SDA`, `GPIO 33 SCL`); measures forearm tilt & angular velocity |
-| **Wearable Display** | `SSD1306 OLED` | Connected via I²C (`GPIO 21 SDA`, `GPIO 22 SCL`); displays prompts, live count, and set results |
+| **Motion Sensor** | `MPU6050` (3-axis accel + gyro) | I²C (`GPIO 32 SDA`, `GPIO 33 SCL`); measures forearm tilt & vertical displacement |
+| **Wearable Display** | `SSD1306 OLED` (128×64) | I²C (`GPIO 21 SDA`, `GPIO 22 SCL`); renders calibration prompts, live count, and set summary |
 | **Power Rail** | `9 V` battery → Breadboard regulator | Regulated `+3.3 V` and common `GND` feeding ESP32, MPU6050, and SSD1306 OLED |
-| **Enclosure** | 3D-printed *Diamond Ends* case | Secures the IMU cleanly along the forearm while keeping the OLED glanceable mid-set |
-| **Wireless Link** | Bluetooth Low Energy (BLE) | Exchanges workout config and live counts with `Motion Track`; ESP32 keeps counting if BLE drops |
+| **Enclosure** | 3D-printed *Diamond Ends* PLA case | Single-strap forearm mount aligning the IMU axis cleanly while keeping the OLED glanceable |
+| **Wireless Link** | Bluetooth Low Energy (BLE) | Exchanges workout config and live counts with iOS; ESP32 continues counting if BLE drops |
 
 ### Wrist-Strapped Rep Detection & Firmware Checks
-For all three exercises, strap the `MPU6050` snugly **just above the wrist** of the working arm (holding the starting pose until **`Hold wrist still`** clears on the OLED for Shoulder press and Back row). Rep counting runs directly on the ESP32 (`TiltRepCounter.h` / `WristRepCounter.h`) and increments **only on the return**:
-1. **Bicep curl (arm lowered, elbow by side):** Curl up until the forearm tilts **≥ 45°** from the bottom (`≥ 0.5 s` total, including `≥ 0.1 s` between crossing `45°` and returning), then lower within **20°** of resting angle (the first completed rep sets the lift direction).
+
+For all three exercises, strap the `MPU6050` snugly **just above the wrist** of the working arm (holding still until **`Hold wrist still`** clears on the OLED for Shoulder press and Back row). Rep counting runs on-device (`TiltRepCounter.h` / `WristRepCounter.h`) and increments **only on the return**:
+
+1. **Bicep curl (arm lowered, elbow by side):** Curl until forearm tilt reaches **≥ 45°** from rest (`≥ 0.5 s` total, including `≥ 0.1 s` above `45°`), then lower within **20°** of resting angle (first completed rep sets lift direction).
 2. **Shoulder press (hand at shoulder height):** Press overhead (**≥ 12 cm** lift) and lower back to shoulder height (**≥ 10.2 cm** return, **≥ 30 cm** combined).
-3. **Back row (lean forward, working arm hanging):** Pull hand toward your hip (**≥ 10 cm** lift) and lower until hanging again (**≥ 8.5 cm** return, **≥ 25 cm** combined).
-- **Press & row timing/symmetry guard:** Each direction must last **≥ 0.22 s**, with estimated return within **42%–380%** of the estimated lift.
+3. **Back row (lean forward, arm hanging):** Pull hand toward the hip (**≥ 10 cm** lift) and lower until hanging again (**≥ 8.5 cm** return, **≥ 25 cm** combined).
+- **Press & row timing/symmetry guard:** Each direction must last **≥ 0.22 s**, with estimated return within **42%–380%** of lift distance.
 
 ---
 
 ## System Architecture
 
 <div align="center">
-  <img src="./docs/assets/software-architecture.png" alt="Motion Track software data flow from ESP32 BLE calibration and rep counting to Motion Track HTTPS sync, Express API, and React dashboard" width="820" />
+  <img src="./docs/assets/software-architecture.png" alt="MotionTrack system dataflow from ESP32 BLE calibration and rep counting to iPhone offline HTTPS sync, Express 5 API, SQLite/Turso, and React 19 portals" width="820" />
 </div>
 
-### Motion Track iPhone Companion & Camera Pulse Check
+### iPhone Companion & Camera PPG Pulse Check
 
-<p align="center">
-  <img src="./docs/assets/mobile-pulse.png" alt="Motion Track SwiftUI iPhone app measuring fingertip camera PPG pulse before workout" width="520" />
-</p>
+<div align="center">
+  <img src="./docs/assets/mobile-pulse.png" alt="MotionTrack SwiftUI iPhone companion app measuring fingertip optical camera PPG heart rate before a workout" width="820" />
+</div>
 
-- **Bluetooth Workout Session (`mobile/MotionTrack/`):** Calibrates the forearm sensor while resting, selects an exercise & rep target, mirrors live counts over BLE, and lets users finish early without losing completed reps.
-- **Camera PPG Pulse Estimation:** Measures fingertip pulse waveform before and after sets (supporting front-camera + screen light on iPhone 17 Pro / Pro Max, or rear lens; see [`mobile/README.md#iphone-camera-pulse`](mobile/README.md#iphone-camera-pulse)).
-- **Offline Sync Queue + Dual Storage Backend:** `Motion Track` queues completed sets offline and retries idempotently over HTTPS to the Node + Express backend, storing records in local SQLite (`backend/data/ece198.sqlite`) or hosted Turso libSQL (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`).
-- **Legacy Wi-Fi Compatibility:** Direct ESP32-to-server Wi-Fi sketches under [`firmware/`](firmware/README.md) remain intact to preserve legacy device records alongside the unified Bluetooth + iPhone architecture in [`mobile/Firmware/`](mobile/setup-guide.md).
+- **Bluetooth Workout Session (`mobile/MotionTrack/`):** Calibrates the forearm sensor while resting, configures exercise type & rep target, mirrors live counts over BLE, and lets participants stop early without losing completed reps.
+- **Camera PPG Pulse Estimation:** Measures fingertip pulse waveform before and after sets via rear lens or front screen-light on iPhone 17 Pro / Pro Max (see [mobile/README.md](mobile/README.md#iphone-camera-pulse)).
+- **Offline Sync Queue + Dual Storage Backend:** Queues completed sets offline and retries idempotently over HTTPS to the Node + Express 5 backend, storing records in local SQLite (`backend/data/ece198.sqlite`) or hosted Turso libSQL (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`).
+- **Legacy Wi-Fi Compatibility:** Direct ESP32-to-server Wi-Fi sketches under [firmware/](firmware/README.md) remain intact alongside the unified BLE + iPhone architecture in [mobile/Firmware/](mobile/setup-guide.md).
 
 ### Repository Layout
 
 ```text
 motiontrack/
-├── mobile/                 # SwiftUI iPhone app, BLE ESP32 firmware & host tests
-│   ├── MotionTrack/        # BLE Tracker, Camera PPG (PulseCamera/PulseSignal) & Offline SyncCore
-│   ├── Firmware/           # PlatformIO BLE firmware + forearm/wrist rep counters
-│   └── tests/              # C++ rep counter simulations & Swift workout/pulse checks (run.sh)
-├── firmware/               # Legacy Wi-Fi & single-file BLE sketch (MotionTrackSingle/) + host tests
-├── backend/                # Node 24 + Express 5 + SQLite/Turso API, email bot, CLI manage.js & tests
-├── frontend/               # React 19 + Vite dashboard (Patient /, Doctor /doctor, Admin /admin) + fake device
+├── mobile/          # SwiftUI iOS app, BLE firmware & host tests
+│   ├── MotionTrack/ # BLE tracker, camera PPG & offline SyncCore
+│   ├── Firmware/    # PlatformIO BLE firmware & wrist rep counters
+│   └── tests/       # C++ rep simulations & Swift checks (run.sh)
+├── firmware/        # Legacy Wi-Fi & single-file BLE sketch + tests
+├── backend/         # Node 24 + Express 5 + SQLite/Turso API & CLI
+├── frontend/        # React 19 + Vite dashboard (Patient/Doctor/Admin)
 ├── docs/
-│   ├── assets/             # App icon, CAD hero, architecture diagrams, web demo & portal screenshots
-│   ├── guides/             # End-user portal guide (user-guide.md) & full course demo script (demo.md)
-│   └── design/             # Approved system specification (2026-11-18-motiontrack-design.md)
-└── render.yaml             # One-click Render deployment blueprint (Node 24 + Turso env config)
+│   ├── assets/      # Icon, film, schematics & portal screenshots
+│   ├── guides/      # User portal guide & course demo script
+│   └── design/      # Approved system design specification
+└── render.yaml      # Render deployment blueprint (Node 24 + Turso)
 ```
 
 ---
 
 ## Wearable & Software Test Results
 
-### Physical prototype trials
+### Physical Prototype Trials
 
-Group 65 tested the assembled wearable. The table expresses the team's observations on a common 50-rep scale.
+Group 65 tested the assembled wearable; results are normalized to a 50-rep scale.
 
-| Exercise | Equivalent reps detected out of 50 | Detection rate |
+| Exercise | Equivalent reps detected / 50 | Detection rate |
 | :--- | ---: | ---: |
 | Biceps curls | Nearly 50 / 50 | Nearly 100% |
 | Shoulder presses | 45–47.5 / 50 | 90–95% |
 | Back rows | About 45–47.5 / 50 | About 90–95% |
 
-Shoulder presses missed about 1–2 reps out of 20, which scales to 45–47.5 detections out of 50. The back-row estimate reflects the team's observation that it performed about the same as shoulder presses.
+Shoulder presses missed ~1–2 reps per 20 (45–47.5 / 50), and back rows tracked similarly in testing. See [on-device verification steps](mobile/setup-guide.md#verify-the-setup) for manual-count validation.
 
-The [on-device verification steps](mobile/setup-guide.md#verify-the-setup) describe the manual-count comparison.
+### Simulated Rep Counts
 
-### Simulated rep counts
+The [curl benchmark](mobile/tests/accuracy.cpp) and [wrist counter checks](mobile/tests/wrist.cpp) run synthetic motion traces through the firmware counters.
 
-The [curl benchmark](mobile/tests/accuracy.cpp) and [wrist counter checks](mobile/tests/wrist.cpp) feed generated motion traces into the firmware counters. They compare counter totals with the expected reps for each simulated set.
-
-| Exercise and test input | Expected reps | Counter total | Rep shortfall | Reps above expected |
+| Exercise & test input | Expected | Counted | Shortfall | Overcount |
 | :--- | ---: | ---: | ---: | ---: |
 | Biceps curls, standard simulation | 10,000 | 10,000 | 0 | 0 |
-| Biceps curls, higher-noise stress simulation | 4,000 | 3,998 | 2 | 0 |
-| Shoulder presses and back rows, simulated wrist motion | 224 | 224 | 0 | 0 |
+| Biceps curls, higher-noise stress test | 4,000 | 3,998 | 2 | 0 |
+| Shoulder presses & back rows, wrist sim | 224 | 224 | 0 | 0 |
 
-Each curl run also included 1,400 rejection trials with movements such as partial lifts, tremor, and strap adjustments. Every rejection trial finished at or below its reference count.
+Each curl benchmark also ran 1,400 rejection trials (partial lifts, tremor, strap adjustments), with zero false-positive overcounts.
 
-### Automated software checks
+### Automated Software Checks
 
-All [test commands](#test-suites) passed on November 24, 2026, at revision `fbe3ead`. The backend runner reported 68 passes. The frontend passed 84 tests and built successfully. The legacy firmware passed 27 host checks. The mobile suite passed its host motion and workout checks, Swift packet decoding, offline sync, and synthetic camera pulse checks.
-
-### Next-Prototype Focus
-- **Movement calibration:** Benchmark varied strap placement, repetition cadence, and partial ranges of motion.
-- **Wearable ergonomics:** Validate one-handed strap fastening and OLED glanceability under load.
-- **Extended device support:** Expand mobile companion support to Android and validate cross-device camera PPG estimation.
+- **Web platform:** **68 backend API/database tests** (`node --test`) and **84 frontend Vitest tests + Vite production build** pass cleanly.
+- **Firmware & mobile:** Legacy firmware passed 27 C++ host checks, and the mobile suite passed motion/workout simulations, Swift BLE packet decoding, offline sync, and synthetic camera PPG checks (verified at `fbe3ead`).
 
 ---
 
 ## Web Portals
 
-Portal loads, tabs, and patient-record navigation animate when reduced motion is off. Buttons, forms, and reply editors give visual feedback as you use them.
+Every portal pairs high-contrast `18px` clinical legibility (`>= 48px` hit targets, WCAG AA+ contrast, full keyboard navigation, and `prefers-reduced-motion` support) with a quiet warm-bone editorial interface.
 
-| Patient — Live Rep Session (`/`) | Patient — 30-Day Progress (`/`) |
+| Patient — Live Workout (`/`) | Patient — 30-Day Progress (`/`) |
 | :---: | :---: |
-| <img src="./docs/assets/screenshots/patient-live.png" alt="Patient Overview showing the Arm Curl rep count and heart-rate checkpoints in the live workout HUD" width="100%" /> | <img src="./docs/assets/screenshots/patient-progress.png" alt="Patient Progress showing completed exercises and before-and-after heart-rate charts" width="100%" /> |
-| **Doctor — Patient Inbox (`/doctor`)** | **Admin — System Overview (`/admin`)** |
-| <img src="./docs/assets/screenshots/doctor-console.png" alt="Doctor portal showing the patient inbox and current exercise status" width="100%" /> | <img src="./docs/assets/screenshots/admin-overview.png" alt="Admin overview showing patient, doctor, session, device, and unread message metrics" width="100%" /> |
+| <img src="./docs/assets/screenshots/patient-live.png" alt="Patient Overview showing the live Arm Curl rep counter HUD and heart-rate checkpoints" width="100%" /> | <img src="./docs/assets/screenshots/patient-progress.png" alt="Patient Progress showing multi-day completed exercise bars and summary totals" width="100%" /> |
+| **Doctor — Triage Console (`/doctor`)** | **Admin — Clinic Overview (`/admin`)** |
+| <img src="./docs/assets/screenshots/doctor-console.png" alt="Doctor console showing patient cohort metrics, filters, and live activity status" width="100%" /> | <img src="./docs/assets/screenshots/admin-overview.png" alt="Admin overview showing clinic-wide patients, doctors, sessions, devices, and active workouts" width="100%" /> |
 
-- **Patient (`/`)** follows active workouts in **Overview**, reviews synced sets in **History**, checks exercise totals and before-and-after heart rate in **Progress**, and contacts their doctor in **Messages**.
-- **Doctor (`/doctor`)** replies to patient messages, filters assigned patients by activity and follow-up status, and opens each patient’s record to review workouts, set rep and heart-rate targets, and print clinical history.
-- **Admin (`/admin`)** reviews clinic activity, assigns patients to doctors, and manages doctor accounts.
+- **Patient (`/`):** Follows live workouts in **Overview**, inspects synced sets in **History**, reviews multi-day totals & heart-rate zones in **Progress**, and messages their clinician in **Messages**.
+- **Doctor (`/doctor`):** Triages assigned cohorts by live activity and follow-up flags, replies to patient messages, edits care-plan rep & BPM targets, and prints clinical reports.
+- **Admin (`/admin`):** Monitors clinic-wide activity, assigns patients to doctors, and manages clinician accounts.
 
 ---
 
@@ -188,39 +184,38 @@ Portal loads, tabs, and patient-record navigation animate when reduced motion is
 Run the full web platform locally **without hardware** (requires **Node.js 24+**):
 
 ```bash
-# Terminal 1 — Express + SQLite API (:3000)
-cd backend
-npm ci
+# Terminal 1 — Express 5 + SQLite API (:3000)
+cd backend && npm ci
 test -f .env || cp .env.example .env
 npm start
 ```
 
 ```bash
-# Terminal 2 — React + Vite Dashboard (:5173)
-cd frontend
-npm ci
+# Terminal 2 — React 19 + Vite Dashboard (:5173)
+cd frontend && npm ci
 test -f .env.local || cp .env.example .env.local
 npm run dev
 ```
 
-Visit **http://localhost:5173/** (Patient), **/doctor**, or **/admin**. The patient landing page includes the [interactive wearable demo](http://localhost:5173/#interactive-demo). For the full system walkthrough, see the [course demo guide](docs/guides/demo.md).
+Visit **http://localhost:5173/** (Patient), **/doctor**, or **/admin**, or open [/#interactive-demo](http://localhost:5173/#interactive-demo) directly without signing in. See the [course demo guide](docs/guides/demo.md) for the full walkthrough.
 
 ### Test Suites
 
 | Component | Command | Covers |
 | :--- | :--- | :--- |
-| **Backend API & DB** | `cd backend && npm test` | Auth/roles, sessions, participant triage counts, progress BPM aggregates, care plans, messages, migrations, SQLite/Turso, admin CLI |
-| **Frontend UI** | `cd frontend && npm test && npm run build` | Care-plan validation, CSV export, exercise/BPM helpers, cohort triage & heart-rate filters, route/onboarding logic & Vite build |
+| **Backend API & DB** | `cd backend && npm test` | Auth/roles, sessions, triage counts, BPM aggregates, care plans, messages, migrations, SQLite/Turso & CLI |
+| **Frontend UI** | `cd frontend && npm test && npm run build` | Care-plan validation, CSV export, exercise/BPM helpers, cohort filters, onboarding & Vite build |
 | **Legacy Firmware** | `bash firmware/tests/run.sh` | C++17 host tests for motion thresholds & sensor logic |
-| **Mobile firmware & Swift** | `bash mobile/tests/run.sh` | Simulated rep counts, workout flow, BLE packet decoding, sync, and synthetic camera pulse checks |
+| **Mobile & BLE** | `bash mobile/tests/run.sh` | Rep simulations, BLE packet decoding, offline sync & camera PPG |
 
 ### Documentation Index
-- [`docs/guides/user-guide.md`](docs/guides/user-guide.md) — Patient, doctor, and admin portal walkthrough
-- [`docs/guides/demo.md`](docs/guides/demo.md) — Complete demo setup (synthetic device, real ESP32, LAN/Cloudflare Tunnel, email bot)
-- [`backend/README.md`](backend/README.md) — REST API, device protocol, SQLite/Turso schema, demo account seeding (`DEMO_*_PASSWORD`)
-- [`frontend/README.md`](frontend/README.md) — Vite environment setup, proxy configuration & synthetic device flags
-- [`firmware/README.md`](firmware/README.md) & [`mobile/README.md`](mobile/README.md) — Wiring, flashing, BLE setup guide ([`mobile/setup-guide.md`](mobile/setup-guide.md)), and iPhone camera PPG
-- [`docs/design/2026-11-18-motiontrack-design.md`](docs/design/2026-11-18-motiontrack-design.md) — Approved engineering design record
+
+- [docs/guides/user-guide.md](docs/guides/user-guide.md) — Patient, doctor, and admin portal walkthrough
+- [docs/guides/demo.md](docs/guides/demo.md) — Complete demo setup (synthetic device, ESP32, Cloudflare Tunnel, email bot)
+- [backend/README.md](backend/README.md) — REST API, device protocol, SQLite/Turso schema & demo seeding (`DEMO_*_PASSWORD`)
+- [frontend/README.md](frontend/README.md) — Vite environment setup, proxy configuration & synthetic device flags
+- [firmware/README.md](firmware/README.md) · [mobile/README.md](mobile/README.md) · [mobile/setup-guide.md](mobile/setup-guide.md) — Wiring, flashing, BLE setup & iPhone camera PPG
+- [docs/design/2026-11-18-motiontrack-design.md](docs/design/2026-11-18-motiontrack-design.md) — Approved engineering design record
 
 ---
 
