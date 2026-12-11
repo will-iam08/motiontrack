@@ -1,41 +1,29 @@
 <div align="center">
 
-<img src="./docs/assets/icon.png" alt="Motion Track Icon" width="96" height="96" />
+<img src="./docs/assets/icon.png" alt="Motion Track Icon" width="88" height="88" />
 
-# MotionTrack
+# Motion Track
 
-**Connected exercise tracking for clinic and at-home care.**
+**A forearm wearable, iPhone app, and clinical dashboard that record exercise reps, duration, and heart-rate check-ins in clinic and at home.**
 
-<sub>A forearm wearable, iPhone companion, and clinical dashboard for exercise reps, duration, and heart-rate check-ins.</sub>
-
-<p>
-  <a href="#web-demo">Watch the walkthrough</a> ·
-  <a href="#system-architecture">Explore the system</a> ·
-  <a href="#quick-start">Run it locally</a>
-</p>
+<sub>University of Waterloo · ECE 198 · Group 65 · Built for the CCCARE exercise-tracking brief</sub>
 
 <p>
   <img src="https://img.shields.io/badge/UWaterloo-ECE%20198%20%C2%B7%20Group%2065-0e4a43" alt="University of Waterloo ECE 198 Group 65" />
   <img src="https://img.shields.io/badge/Hardware-ESP32%20%C2%B7%20MPU6050%20%C2%B7%20OLED-1d4ed8" alt="ESP32 MPU6050 OLED" />
   <img src="https://img.shields.io/badge/Mobile-iOS%20%C2%B7%20SwiftUI%20%C2%B7%20BLE-111827" alt="iOS SwiftUI BLE" />
-  <img src="https://img.shields.io/badge/Platform-React%20%2B%20Express%20%2B%20SQLite%20%2F%20Turso-0f766e" alt="React, Express, SQLite and Turso" />
+  <img src="https://img.shields.io/badge/Web%20App-React%2019%20%C2%B7%20Express%205%20%C2%B7%20SQLite%20%2F%20Turso-0f766e" alt="React 19 Express 5 SQLite Turso" />
 </p>
+
+[Problem](#problem-we-are-solving) · [Web Demo](#web-demo) · [Overview](#overview) · [Hardware & Rep Detection](#hardware--rep-detection) · [System Architecture](#system-architecture) · [Test Results](#wearable--software-test-results) · [Web Portals](#web-portals) · [Quick Start](#quick-start) · [Team & Credits](#team--credits)
 
 <p>
-  <img src="./docs/assets/wearable-hero.png" alt="Motion Track forearm wearable enclosure CAD model with OLED rep counter" width="760" />
+  <img src="./docs/assets/wearable-hero.png" alt="Motion Track forearm wearable enclosure CAD model with OLED rep counter" width="780" />
 </p>
 
-<sup><em>Forearm enclosure designed by Group 65; OLED readout is illustrative.</em></sup>
+<sup><em>Group 65 "Diamond Ends" Fusion CAD forearm enclosure (OLED readout illustrative).</em></sup>
 
 </div>
-
----
-
-## The system at a glance
-
-| **Wearable** | **iPhone companion** | **Care dashboard** |
-| :--- | :--- | :--- |
-| ESP32 and motion sensor count supported exercises on-device and show live progress on an OLED. | SwiftUI app connects over Bluetooth, captures pulse check-ins, and syncs workouts when online. | Patient, doctor, and admin portals review workouts, care plans, and progress. |
 
 ---
 
@@ -52,11 +40,15 @@ Motion Track measures reps for biceps curls, shoulder presses, and back rows. Th
 
 ## Web Demo
 
-The 31-second walkthrough shows which motions count in the wrist-sensor simulator, how patients follow a live workout, and what doctors and administrators see. It uses simulated sessions and sample accounts.
+The 24-second product film combines a 3D forearm wearable teardown, the live wrist-sensor rep simulator, Patient, Doctor, and Admin portals, and real SQLite database writes (`POST /api/app/sets` and `PUT /api/participants/:id/plan`) using simulated sessions and sample accounts.
 
-https://github.com/user-attachments/assets/94967187-dc10-49e1-82a1-2f25f1f75fb2
+<p align="center">
+  <a href="./docs/assets/motion-track-demo.mp4?raw=true">
+    <img src="./docs/assets/motion-track-demo-poster.png" alt="Motion Track 24-second full-stack product walkthrough preview — wearable simulator, Patient/Doctor/Admin portals, and SQLite sync" width="820" />
+  </a>
+</p>
 
-[Download the Motion Track walkthrough (MP4)](./docs/assets/motion-track-demo.mp4?raw=true) · [View the simulator screenshot](./docs/assets/screenshots/interactive-showcase.png)
+[Watch / download the Motion Track walkthrough (24s MP4)](./docs/assets/motion-track-demo.mp4?raw=true) · [View the simulator screenshot](./docs/assets/screenshots/interactive-showcase.png)
 
 To try it locally, open [`/#interactive-demo`](http://localhost:5173/#interactive-demo) after [starting the web app](#quick-start). Choose **Bicep curl**, **Shoulder press**, or **Back row**, then move the slider or select **Simulate 1 rep**. The OLED updates after a valid return. **Try shallow lift** shows how the simulator rejects a partial rep. The demo is available from the patient sign-in page without an account or wearable.
 
@@ -67,7 +59,7 @@ To try it locally, open [`/#interactive-demo`](http://localhost:5173/#interactiv
 **Motion Track** syncs the following information for each set to the review dashboard:
 1. **Exercise type** (`Biceps curl / Arm Curl`, `Shoulder press`, `Back row`, 1–50 target reps)
 2. **Completed repetitions** (counted live on an on-device OLED)
-3. **Elapsed time + before/after heart rate (BPM)** measured via the **MotionTrack** iOS camera pulse estimator or pulse sensor
+3. **Elapsed time + before/after heart rate (BPM)** measured via the **Motion Track** iOS camera pulse estimator or pulse sensor
 
 An exercise record is marked **Complete** only when all target reps finish and both heart-rate readings exist (otherwise **Incomplete**). Retried HTTPS uploads from the phone are idempotent (`client_id`) and never double-count. The web app exposes **Patient** (`/`), **Doctor** (`/doctor`), and **Admin** (`/admin`) views (mapped to `participant`, `staff`, and `admin` in the backend API, CLI, and database).
 
@@ -105,15 +97,15 @@ For all three exercises, strap the `MPU6050` snugly **just above the wrist** of 
   <img src="./docs/assets/software-architecture.png" alt="Motion Track software data flow from ESP32 BLE calibration and rep counting to Motion Track HTTPS sync, Express API, and React dashboard" width="820" />
 </div>
 
-### MotionTrack iPhone Companion & Camera Pulse Check
+### Motion Track iPhone Companion & Camera Pulse Check
 
 <p align="center">
-  <img src="./docs/assets/mobile-pulse.png" alt="MotionTrack SwiftUI iPhone app measuring fingertip camera PPG pulse before workout" width="520" />
+  <img src="./docs/assets/mobile-pulse.png" alt="Motion Track SwiftUI iPhone app measuring fingertip camera PPG pulse before workout" width="520" />
 </p>
 
 - **Bluetooth Workout Session (`mobile/MotionTrack/`):** Calibrates the forearm sensor while resting, selects an exercise & rep target, mirrors live counts over BLE, and lets users finish early without losing completed reps.
 - **Camera PPG Pulse Estimation:** Measures fingertip pulse waveform before and after sets (supporting front-camera + screen light on iPhone 17 Pro / Pro Max, or rear lens; see [`mobile/README.md#iphone-camera-pulse`](mobile/README.md#iphone-camera-pulse)).
-- **Offline Sync Queue + Dual Storage Backend:** `MotionTrack` queues completed sets offline and retries idempotently over HTTPS to the Node + Express backend, storing records in local SQLite (`backend/data/ece198.sqlite`) or hosted Turso libSQL (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`).
+- **Offline Sync Queue + Dual Storage Backend:** `Motion Track` queues completed sets offline and retries idempotently over HTTPS to the Node + Express backend, storing records in local SQLite (`backend/data/ece198.sqlite`) or hosted Turso libSQL (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`).
 - **Legacy Wi-Fi Compatibility:** Direct ESP32-to-server Wi-Fi sketches under [`firmware/`](firmware/README.md) remain intact to preserve legacy device records alongside the unified Bluetooth + iPhone architecture in [`mobile/Firmware/`](mobile/setup-guide.md).
 
 ### Repository Layout

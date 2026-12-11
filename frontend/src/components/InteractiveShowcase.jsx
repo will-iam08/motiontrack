@@ -55,17 +55,17 @@ function describeCurlArc(startDeg, endDeg, radius = CURL_ARC_RADIUS) {
 function WristSensorModule({ x, y, angleDeg = 0, thresholdMet, ledColor }) {
   return (
     <g transform={`translate(${x}, ${y}) rotate(${angleDeg})`}>
-      {/* Snug teal wrist strap */}
+      {/* Snug pine-sage wrist strap */}
       <rect
         x="-11"
         y="-7"
         width="22"
         height="14"
         rx="4"
-        fill="#14b8a6"
-        fillOpacity="0.34"
-        stroke="#14b8a6"
-        strokeWidth="1.5"
+        fill="#6fa896"
+        fillOpacity="0.28"
+        stroke="#6fa896"
+        strokeWidth="1.4"
       />
       {/* MPU6050 housing */}
       <rect
@@ -74,14 +74,14 @@ function WristSensorModule({ x, y, angleDeg = 0, thresholdMet, ledColor }) {
         width="36"
         height="16"
         rx="4"
-        fill="#0b1220"
-        stroke={thresholdMet ? '#30d158' : '#14b8a6'}
+        fill="#141311"
+        stroke={thresholdMet ? '#7dc4ab' : '#d4a359'}
         strokeWidth="1.4"
       />
       <text
         x="-3"
         y="-14"
-        fill="rgba(255, 255, 255, 0.9)"
+        fill="rgba(241, 237, 230, 0.92)"
         fontSize="5.8"
         fontWeight="700"
         textAnchor="middle"
@@ -152,22 +152,22 @@ function ArmCurlSvg({ ex, state, thresholdMet, ledColor, transitionStyle }) {
       {/* Dashed <= 20° return sector */}
       <path
         d={returnSectorPath}
-        fill="rgba(20, 184, 166, 0.09)"
-        stroke="rgba(20, 184, 166, 0.35)"
+        fill="rgba(111, 168, 150, 0.1)"
+        stroke="rgba(111, 168, 150, 0.34)"
         strokeWidth="1.2"
         strokeDasharray="3 3"
       />
       <path
         d={returnArcPath}
         fill="none"
-        stroke="rgba(20, 184, 166, 0.65)"
+        stroke="rgba(111, 168, 150, 0.65)"
         strokeWidth="2"
         strokeDasharray="4 3"
       />
       <text
         x={returnLabelPoint.x}
         y={returnLabelPoint.y}
-        fill="rgba(94, 234, 212, 0.85)"
+        fill="rgba(176, 214, 200, 0.9)"
         fontSize="9.5"
         fontWeight="600"
         textAnchor="middle"
@@ -179,7 +179,7 @@ function ArmCurlSvg({ ex, state, thresholdMet, ledColor, transitionStyle }) {
       <path
         d={thresholdArcPath}
         fill="none"
-        stroke={thresholdMet ? '#30d158' : 'rgba(10, 132, 255, 0.55)'}
+        stroke={thresholdMet ? '#7dc4ab' : 'rgba(212, 163, 89, 0.62)'}
         strokeWidth={thresholdMet ? '5' : '3.5'}
         strokeLinecap="round"
         filter={thresholdMet ? 'url(#showcase-threshold-glow)' : undefined}
@@ -191,7 +191,7 @@ function ArmCurlSvg({ ex, state, thresholdMet, ledColor, transitionStyle }) {
         y1={CURL_PIVOT_Y}
         x2={thresholdPoint.x}
         y2={thresholdPoint.y}
-        stroke={thresholdMet ? 'rgba(48, 209, 88, 0.8)' : 'rgba(255, 255, 255, 0.24)'}
+        stroke={thresholdMet ? 'rgba(125, 196, 171, 0.8)' : 'rgba(241, 237, 230, 0.24)'}
         strokeWidth="1.6"
         strokeDasharray="4 4"
       />
@@ -199,13 +199,13 @@ function ArmCurlSvg({ ex, state, thresholdMet, ledColor, transitionStyle }) {
         cx={thresholdPoint.x}
         cy={thresholdPoint.y}
         r="4.2"
-        fill={thresholdMet ? '#30d158' : '#0a84ff'}
+        fill={thresholdMet ? '#7dc4ab' : '#d4a359'}
         filter={thresholdMet ? 'url(#showcase-threshold-glow)' : undefined}
       />
       <text
         x={thresholdLabelPoint.x}
         y={thresholdLabelPoint.y}
-        fill={thresholdMet ? '#6ee794' : 'rgba(255, 255, 255, 0.72)'}
+        fill={thresholdMet ? '#9ed8c4' : 'rgba(241, 237, 230, 0.78)'}
         fontSize="11"
         fontWeight="700"
         textAnchor="middle"
@@ -245,10 +245,10 @@ function ArmCurlSvg({ ex, state, thresholdMet, ledColor, transitionStyle }) {
           strokeLinecap="round"
         />
 
-        {/* Teal wrist strap + MPU6050 just above wrist */}
+        {/* Pine-sage wrist strap + MPU6050 just above wrist */}
         <WristSensorModule
           x={92}
-          y={204}
+          y={194}
           angleDeg={90}
           thresholdMet={thresholdMet}
           ledColor={ledColor}
@@ -266,11 +266,11 @@ function ArmCurlSvg({ ex, state, thresholdMet, ledColor, transitionStyle }) {
         cx={CURL_PIVOT_X}
         cy={CURL_PIVOT_Y}
         r="10"
-        fill="#141821"
-        stroke="rgba(255, 255, 255, 0.45)"
+        fill="#141311"
+        stroke="rgba(241, 237, 230, 0.42)"
         strokeWidth="2"
       />
-      <circle cx={CURL_PIVOT_X} cy={CURL_PIVOT_Y} r="3.2" fill="rgba(255, 255, 255, 0.8)" />
+      <circle cx={CURL_PIVOT_X} cy={CURL_PIVOT_Y} r="3.2" fill="rgba(241, 237, 230, 0.82)" />
     </svg>
   );
 }
@@ -347,7 +347,7 @@ function ShoulderPressSvg({ ex, state, thresholdMet, ledColor }) {
         y1={startY}
         x2={trackX}
         y2={wristY}
-        stroke={thresholdMet ? '#30d158' : '#14b8a6'}
+        stroke={thresholdMet ? '#7dc4ab' : '#d4a359'}
         strokeWidth="3.5"
         strokeLinecap="round"
       />
@@ -358,13 +358,13 @@ function ShoulderPressSvg({ ex, state, thresholdMet, ledColor }) {
         y1={startY}
         x2={trackX + 8}
         y2={startY}
-        stroke="rgba(255, 255, 255, 0.38)"
+        stroke="rgba(241, 237, 230, 0.36)"
         strokeWidth="1.5"
       />
       <text
         x={trackX + 13}
         y={startY + 3}
-        fill="rgba(255, 255, 255, 0.65)"
+        fill="rgba(241, 237, 230, 0.65)"
         fontSize="9"
         fontWeight="600"
       >
@@ -377,7 +377,7 @@ function ShoulderPressSvg({ ex, state, thresholdMet, ledColor }) {
         y1={minLiftY}
         x2={trackX + 8}
         y2={minLiftY}
-        stroke={thresholdMet ? 'rgba(48, 209, 88, 0.7)' : 'rgba(10, 132, 255, 0.5)'}
+        stroke={thresholdMet ? 'rgba(125, 196, 171, 0.7)' : 'rgba(212, 163, 89, 0.55)'}
         strokeWidth="1.4"
         strokeDasharray="4 4"
       />
@@ -385,13 +385,13 @@ function ShoulderPressSvg({ ex, state, thresholdMet, ledColor }) {
         cx={trackX}
         cy={minLiftY}
         r="4"
-        fill={thresholdMet ? '#30d158' : '#0a84ff'}
+        fill={thresholdMet ? '#7dc4ab' : '#d4a359'}
         filter={thresholdMet ? 'url(#showcase-press-glow)' : undefined}
       />
       <text
         x={trackX + 13}
         y={minLiftY + 3}
-        fill={thresholdMet ? '#6ee794' : '#93c5fd'}
+        fill={thresholdMet ? '#9ed8c4' : '#e5c488'}
         fontSize="9.5"
         fontWeight="700"
       >
@@ -429,7 +429,7 @@ function ShoulderPressSvg({ ex, state, thresholdMet, ledColor }) {
         strokeWidth="13"
         strokeLinecap="round"
       />
-      <circle cx={elbowX} cy={elbowY} r="7.5" fill="#141821" stroke="rgba(255, 255, 255, 0.4)" strokeWidth="1.8" />
+      <circle cx={elbowX} cy={elbowY} r="7.5" fill="#141311" stroke="rgba(241, 237, 230, 0.4)" strokeWidth="1.8" />
 
       {/* Teal wrist strap + MPU6050 just above wrist */}
       <WristSensorModule
@@ -568,7 +568,7 @@ function BackRowSvg({ ex, state, thresholdMet, ledColor }) {
         y1={startY}
         x2={trackX}
         y2={wristY}
-        stroke={thresholdMet ? '#30d158' : '#14b8a6'}
+        stroke={thresholdMet ? '#7dc4ab' : '#d4a359'}
         strokeWidth="3.5"
         strokeLinecap="round"
       />
@@ -577,13 +577,13 @@ function BackRowSvg({ ex, state, thresholdMet, ledColor }) {
         y1={startY}
         x2={trackX + 8}
         y2={startY}
-        stroke="rgba(255, 255, 255, 0.38)"
+        stroke="rgba(241, 237, 230, 0.36)"
         strokeWidth="1.5"
       />
       <text
         x={trackX + 13}
         y={startY + 3}
-        fill="rgba(255, 255, 255, 0.65)"
+        fill="rgba(241, 237, 230, 0.65)"
         fontSize="9"
         fontWeight="600"
       >
@@ -596,7 +596,7 @@ function BackRowSvg({ ex, state, thresholdMet, ledColor }) {
         y1={minLiftY}
         x2={trackX + 8}
         y2={minLiftY}
-        stroke={thresholdMet ? 'rgba(48, 209, 88, 0.7)' : 'rgba(10, 132, 255, 0.5)'}
+        stroke={thresholdMet ? 'rgba(125, 196, 171, 0.7)' : 'rgba(212, 163, 89, 0.55)'}
         strokeWidth="1.4"
         strokeDasharray="4 4"
       />
@@ -604,13 +604,13 @@ function BackRowSvg({ ex, state, thresholdMet, ledColor }) {
         cx={trackX}
         cy={minLiftY}
         r="4"
-        fill={thresholdMet ? '#30d158' : '#0a84ff'}
+        fill={thresholdMet ? '#7dc4ab' : '#d4a359'}
         filter={thresholdMet ? 'url(#showcase-row-glow)' : undefined}
       />
       <text
         x={trackX + 13}
         y={minLiftY + 3}
-        fill={thresholdMet ? '#6ee794' : '#93c5fd'}
+        fill={thresholdMet ? '#9ed8c4' : '#e5c488'}
         fontSize="9.5"
         fontWeight="700"
       >
@@ -648,7 +648,7 @@ function BackRowSvg({ ex, state, thresholdMet, ledColor }) {
         strokeWidth="12"
         strokeLinecap="round"
       />
-      <circle cx={elbowX} cy={elbowY} r="7" fill="#141821" stroke="rgba(255, 255, 255, 0.42)" strokeWidth="1.8" />
+      <circle cx={elbowX} cy={elbowY} r="7" fill="#141311" stroke="rgba(241, 237, 230, 0.42)" strokeWidth="1.8" />
 
       {/* Teal wrist strap + MPU6050 just above wrist */}
       <WristSensorModule
@@ -812,10 +812,10 @@ export function InteractiveShowcase() {
 
   const progressScale = Math.min(1, state.reps / ex.targetReps);
   const ledColor = thresholdMet
-    ? '#30d158'
+    ? '#7dc4ab'
     : state.stage === 'partial'
-      ? '#ff9f0a'
-      : '#0a84ff';
+      ? '#d97757'
+      : '#d4a359';
 
   const transitionStyle =
     isSimulating || reducedMotion ? 'none' : 'transform 140ms var(--ease-out)';
@@ -1083,7 +1083,7 @@ export function InteractiveShowcase() {
                   className="showcase-ecg-trace"
                   d="M0 24 H36 L44 20 L50 24 H64 L69 27 L75 7 L81 36 L87 21 L92 24 H136 L144 19 L150 24 H164 L169 27 L175 7 L181 36 L187 21 L192 24 H236 L244 20 L250 24 H280"
                   fill="none"
-                  stroke="#30d158"
+                  stroke="#6fa896"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
