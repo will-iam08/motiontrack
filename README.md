@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/assets/icon.png" alt="MotionTrack monogram icon" width="84" height="84" />
+<img src="./docs/assets/icon.png" alt="MotionTrack architectural monogram logo" width="88" height="88" />
 
 # MotionTrack
 
@@ -169,9 +169,9 @@ Every portal pairs high-contrast `18px` clinical legibility (`>= 48px` hit targe
 
 | Patient — Live Workout (`/`) | Patient — 30-Day Progress (`/`) |
 | :---: | :---: |
-| <img src="./docs/assets/screenshots/patient-live.png" alt="Patient Overview showing the live Arm Curl rep counter HUD and heart-rate checkpoints" width="100%" /> | <img src="./docs/assets/screenshots/patient-progress.png" alt="Patient Progress showing multi-day completed exercise bars and summary totals" width="100%" /> |
+| <img src="./docs/assets/screenshots/patient-live.png" alt="Patient Overview showing the live Arm Curl rep counter HUD and heart-rate checkpoints" width="400" /> | <img src="./docs/assets/screenshots/patient-progress.png" alt="Patient Progress showing multi-day completed exercise bars and summary totals" width="400" /> |
 | **Doctor — Triage Console (`/doctor`)** | **Admin — Clinic Overview (`/admin`)** |
-| <img src="./docs/assets/screenshots/doctor-console.png" alt="Doctor console showing patient cohort metrics, filters, and live activity status" width="100%" /> | <img src="./docs/assets/screenshots/admin-overview.png" alt="Admin overview showing clinic-wide patients, doctors, sessions, devices, and active workouts" width="100%" /> |
+| <img src="./docs/assets/screenshots/doctor-console.png" alt="Doctor console showing patient cohort metrics, filters, and live activity status" width="400" /> | <img src="./docs/assets/screenshots/admin-overview.png" alt="Admin overview showing clinic-wide patients, doctors, sessions, devices, and active workouts" width="400" /> |
 
 - **Patient (`/`):** Follows live workouts in **Overview**, inspects synced sets in **History**, reviews multi-day totals & heart-rate zones in **Progress**, and messages their clinician in **Messages**.
 - **Doctor (`/doctor`):** Triages assigned cohorts by live activity and follow-up flags, replies to patient messages, edits care-plan rep & BPM targets, and prints clinical reports.
