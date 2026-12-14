@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 354" width="820" height="354" role="img" aria-labelledby="title desc">
+  <title id="title">Two simulated arm curls, one counted rep</title>
+  <desc id="desc">Both test inputs rise for 1.2 seconds, hold for 0.2 seconds and return over 1.2 seconds. The 55-degree curl crosses 45 degrees and counts on its return to 20 degrees. The 40-degree curl never qualifies.</desc>
+  <defs>
+    <linearGradient id="panel" x2="0" y2="1">
+      <stop stop-color="#0d1f30"/><stop offset="1" stop-color="#070f19"/>
+    </linearGradient>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#4be4d2" stop-opacity=".20"/><stop offset="1" stop-color="#4be4d2" stop-opacity=".01"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="354" rx="22" fill="url(#panel)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" fill="#f0f6ff">
+    <text x="32" y="48" font-size="25" font-weight="600">Simulated curls</text>
+    <g font-size="19" font-weight="500">
+      <path d="M306 41h36" stroke="#5ce3d2" stroke-width="4" stroke-linecap="round"/>
+      <text x="355" y="48">55° counted</text>
+      <path d="M560 41h36" stroke="#ffc38d" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+      <text x="610" y="48">40° too shallow</text>
+    </g>
+    <g fill="none" stroke="#2c4356">
+      <path d="M76 82V286H726V82 M401 82V286"/>
+      <path d="M76 133H726 M76 218H726" stroke="#52687b" stroke-dasharray="4 6"/>
+    </g>
+    <g fill="#c3d4e2" font-size="18">
+      <g text-anchor="end">
+        <text x="62" y="139">45°</text><text x="62" y="224">20°</text><text x="62" y="292">0°</text>
+      </g>
+      <text x="90" y="122">Lift</text><text x="90" y="207">Return</text>
+      <text x="76" y="322">0 s</text><text x="401" y="322" text-anchor="middle">1.3 s</text>
+      <text x="726" y="322" text-anchor="end">2.6 s</text>
+    </g>
+    <!-- The two linear inputs in mobile/tests/motion.cpp, excluding the rests on either side. -->
+    <path d="M76 286L376 99H426L726 286Z" fill="url(#wash)"/>
+    <g stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M76 286L376 99H426L726 286" stroke="#5ce3d2"/>
+      <path d="M76 286L376 150H426L726 286" stroke="#ffc38d" stroke-dasharray="7 8"/>
+    </g>
+    <circle cx="321.45" cy="133" r="6" fill="#0d1f30" stroke="#5ce3d2" stroke-width="3"/>
+    <path d="M617 179V218" stroke="#5ce3d2" stroke-width="1.5"/>
+    <circle cx="617" cy="218" r="15" fill="#5ce3d2" fill-opacity=".18"/>
+    <circle cx="617" cy="218" r="6" fill="#5ce3d2" stroke="#d3fffa" stroke-width="2"/>
+    <text x="617" y="167" font-size="22" font-weight="600" fill="#7df5e5" text-anchor="middle">+1 rep</text>
+  </g>
+</svg>

@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Web-React_19_%C2%B7_Express_5_%C2%B7_SQLite-0369a1?style=flat&labelColor=0f172a" alt="React 19 Express 5 SQLite" />
 </p>
 
-[Problem](#problem-we-are-solving) · [Demo](#web-demo) · [Hardware](#hardware--rep-detection) · [Architecture](#system-architecture) · [Results](#wearable--software-test-results) · [Portals](#web-portals) · [Quick Start](#quick-start)
+[Problem](#problem-we-are-solving) · [Demo](#web-demo) · [Curl test](#when-does-a-curl-count) · [Hardware](#hardware--rep-detection) · [Architecture](#system-architecture) · [Results](#wearable--software-test-results) · [Portals](#web-portals) · [Quick Start](#quick-start)
 
 <p>
   <a href="./docs/assets/motion-track-demo.mp4?raw=true">
@@ -50,6 +50,18 @@ The [24-second product film](./docs/assets/motion-track-demo.mp4?raw=true) shows
 </div>
 
 To try it locally, open [`/#interactive-demo`](http://localhost:5173/#interactive-demo) after [starting the web app](#quick-start). Pick **Bicep curl**, **Shoulder press**, or **Back row**, then drag the slider or select **Simulate 1 rep**. The OLED increments only after a valid return, while **Try shallow lift** demonstrates partial-rep rejection. No account or hardware is required.
+
+### When does a curl count?
+
+Both simulated curls take 2.6 seconds. The counter doesn’t change at the top of either lift. Only one return adds a rep.
+
+<div align="center">
+  <img src="./docs/assets/curl-trace.svg" alt="Simulated curl inputs: a 40° lift falls short of 45°. A 55° lift counts only when the arm returns to 20°." width="820" />
+</div>
+
+The [ESP32 counter](mobile/Firmware/MotionTrack/TiltRepCounter.h) waits for a lift of at least **45°** from the bottom, then a return to within **20°** of rest. The gap between the [two thresholds](mobile/Firmware/MotionTrack/ArmCurlCounter.h) keeps small movements near the top from adding extra reps.
+
+[Compare the two test inputs](mobile/tests/motion.cpp) · [Try the simulator locally](#web-demo) · [See physical trials](#physical-prototype-trials)
 
 ---
 
@@ -86,7 +98,7 @@ A set is marked **Complete** only when all target reps finish and both heart-rat
 
 For all three exercises, strap the `MPU6050` snugly **just above the wrist** of the working arm (holding still until **`Hold wrist still`** clears on the OLED for Shoulder press and Back row). Rep counting runs on-device (`TiltRepCounter.h` / `WristRepCounter.h`) and increments **only on the return**:
 
-1. **Bicep curl (arm lowered, elbow by side):** Curl until forearm tilt reaches **≥ 45°** from rest (`≥ 0.5 s` total, including `≥ 0.1 s` above `45°`), then lower within **20°** of resting angle (first completed rep sets lift direction).
+1. **Bicep curl (arm lowered, elbow by side):** Lift at least **45°** from the bottom, then lower to within **20°** of rest. The attempt must last at least **0.5 s**, with at least **0.1 s** between crossing **45°** and returning. The first completed rep sets the lift direction.
 2. **Shoulder press (hand at shoulder height):** Press overhead (**≥ 12 cm** lift) and lower back to shoulder height (**≥ 10.2 cm** return, **≥ 30 cm** combined).
 3. **Back row (lean forward, arm hanging):** Pull hand toward the hip (**≥ 10 cm** lift) and lower until hanging again (**≥ 8.5 cm** return, **≥ 25 cm** combined).
 - **Press & row timing/symmetry guard:** Each direction must last **≥ 0.22 s**, with estimated return within **42%–380%** of lift distance.
